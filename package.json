@@ -1,0 +1,29 @@
+{
+  "name": "we-are-all-jacky",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro build && wrangler dev --port 8791",
+    "build": "astro build",
+    "preview": "wrangler dev --port 8791",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "astro build && wrangler deploy",
+    "typegen": "wrangler types",
+    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=\"$PWD/public/og.png\" \"file://$PWD/scripts/og.html\"",
+    "dev:ui": "astro dev",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "@fontsource/noto-serif-tc": "^5.3.2",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.172.0"
+  }
+}

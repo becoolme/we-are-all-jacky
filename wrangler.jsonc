@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "we-are-all-jacky",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Keep error logs, but no per-request invocation logs (they carry request metadata).
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "routes": [{ "pattern": "wearealljacky.com", "custom_domain": true }],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jacky-votes",
+      "database_id": "ecb6a897-e13e-4442-aaad-da480299c35c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "TALLY", "class_name": "Tally" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Tally"] }]
+}

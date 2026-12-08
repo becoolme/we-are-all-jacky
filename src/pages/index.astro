@@ -1,0 +1,886 @@
+---
+import "@fontsource/anton/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/noto-serif-sc/900.css";
+import "@fontsource/noto-serif-tc/900.css";
+import { LANGS, UI } from "../i18n";
+
+const title = "We Are All Jacky";
+const description = "Justice for Jacky. Stop Asian hate. Say yes, anonymously, so no one looks away.";
+const site = Astro.site ?? new URL("http://localhost:4321");
+const ogImage = new URL("/og.png?v=3", site).toString();
+const canonical = new URL("/", site).toString();
+const repo = "https://github.com/becoolme/we-are-all-jacky";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WE ARE ALL JACKY. in black type, the name on a red block." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      // Hide translatable text until the page script applies the visitor's language,
+      // so non-English readers do not see English flash first.
+      (function () {
+        var d = document.documentElement;
+        // Language picks last for this page view only; drop what older versions saved.
+        try { localStorage.removeItem("lang"); } catch (e) {}
+        var l = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+        if (!/^en/i.test(l)) {
+          d.classList.add("i18n");
+          setTimeout(function () { d.classList.remove("i18n"); }, 1500);
+        }
+      })();
+    </script>
+    <script is:inline defer data-domain="wearealljacky.com" src="https://click.pageview.click/js/script.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <span class="live" lang="en" dir="ltr">#StopAsianHate</span>
+        <span class="right">
+          <span class="anon"><span data-i="anon">Anonymous</span><span class="wide"> · <span data-i="perBrowser">One yes per browser</span></span></span>
+        </span>
+      </header>
+
+      <h1>
+        <span class="sr" lang="en">We are all Jacky.</span>
+        <span class="l1w" aria-hidden="true"><span class="l1" id="l1" lang="en">We are all</span></span>
+        <span class="name" id="name" lang="en" dir="ltr" aria-hidden="true">Jacky.</span>
+      </h1>
+      <p class="lede" data-i="lede">Jacky deserves justice. Stop Asian hate. Say yes so no one looks away.</p>
+
+      <section class="vote" aria-labelledby="q">
+        <div class="ask">
+          <div class="q" id="q" data-i="q">Will you stand against Asian hate?</div>
+          <div class="note" data-i="note">Your yes is anonymous. Only the total is shown.</div>
+        </div>
+        <div class="act">
+          <button id="yes" type="button" lang="en" dir="ltr" aria-pressed="false">YES</button>
+          <div class="tally" aria-live="polite">
+            <span class="n" id="count">–</span><span class="sr" id="countLabel">people said yes</span>
+          </div>
+        </div>
+      </section>
+      <div class="status" id="status" role="status"></div>
+    </main>
+
+    <div class="mine" id="mine" hidden>
+      <button type="button" id="undo" data-i="withdraw">Withdraw my yes</button>
+    </div>
+
+    <nav class="langs" id="langs" aria-label="Language" dir="ltr">
+      {LANGS.map((l) => <button type="button" data-l={l} lang={l} aria-pressed={l === "en" ? "true" : "false"}>{UI[l].name}</button>)}
+    </nav>
+
+    <footer class="fine" lang="en" dir="ltr">
+      <p>
+        An independent, unofficial show of support. Not affiliated with, endorsed by, or connected to Jacky
+        or any person, company or organization named or implied on this page. Provided as is, for expression
+        only; nothing here is legal, financial or professional advice. The count is informal and unverified,
+        not a poll, petition or survey.
+      </p>
+      <p>
+        Privacy. There are no accounts and we never ask for a name or email. Pressing YES stores three things:
+        a random ID in a cookie, the country Cloudflare's network reports, and a keyed hash of your network
+        address (never the address itself), used only to cap how many yeses one network can add. This is
+        pseudonymous data, not anonymous data, and only the total is ever shown. By pressing YES you agree to
+        it being kept until you withdraw it or the site closes. "Withdraw my yes", under the card, deletes the
+        record and clears the cookies. We keep no request logs with network addresses. Page views are counted by pageview.click, a cookieless analytics service that,
+        like any site, receives your network address when its script loads.
+      </p>
+      <a class="gh" href={repo} rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
+        <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" fill="currentColor"
+          ><path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+          ></path></svg
+        >
+      </a>
+    </footer>
+
+    <script>
+      import { LANGS, NAME, UI, WE_ARE_ALL, pickLang, plural, type Lang, type Strings } from "../i18n";
+
+      type Stats = { t: number; v?: number };
+      type StatusKey = "counted" | "limit" | "failVote" | "withdrawn" | "failWithdraw";
+
+      // Languages the Anton display face covers; everything else uses a heavy system face.
+      const ANTON = new Set(["en", "es", "fr", "de", "pt", "it", "id", "tr", "vi", "pl", "nl", "sw", "sv", "tl"]);
+
+      const root = document.documentElement;
+      const langBtns = [...document.querySelectorAll<HTMLButtonElement>("#langs [data-l]")];
+      const btn = document.getElementById("yes") as HTMLButtonElement;
+      const mine = document.getElementById("mine")!;
+      const undo = document.getElementById("undo") as HTMLButtonElement;
+      const countEl = document.getElementById("count")!;
+      const labelEl = document.getElementById("countLabel")!;
+      const statusEl = document.getElementById("status")!;
+      const l1 = document.getElementById("l1")!;
+      const l1w = l1.parentElement!;
+      const h1 = l1.closest("h1")!;
+      const nameEl = document.getElementById("name")!;
+
+      let lang: Lang = "en";
+      let t: Strings = UI.en;
+      let voted = /(?:^|;\s*)jv_voted=1/.test(document.cookie);
+      // One format in every language, so the count does not flip between 1,378 / 1.378 / 1 378.
+      const nf = new Intl.NumberFormat("en-US");
+      let busy = false;
+      let status: StatusKey | null = null;
+      let last: Stats | null = null;
+
+      // ---- language ---------------------------------------------------------
+
+      const isLang = (l: string): l is Lang => (LANGS as string[]).includes(l);
+
+      /** Text, direction and font switch only; no state. Also used to measure every language. */
+      function paint(l: Lang) {
+        const s = UI[l];
+        root.lang = l;
+        root.setAttribute("dir", "dir" in s && s.dir ? s.dir : "ltr");
+        root.classList.toggle("x", !ANTON.has(l));
+        for (const el of document.querySelectorAll<HTMLElement>("[data-i]")) {
+          el.textContent = s[el.dataset.i as "lede"];
+        }
+      }
+
+      function setLang(next: Lang) {
+        lang = next;
+        t = UI[next];
+        paint(next);
+        for (const b of langBtns) b.setAttribute("aria-pressed", String(b.dataset.l === next));
+        if (last) render(last);
+        else labelEl.textContent = t.said.other;
+        renderStatus();
+        root.classList.remove("i18n");
+      }
+
+      async function onPick(e: Event) {
+        const l = (e.currentTarget as HTMLElement).dataset.l as Lang;
+        introDone = true; // a pick ends the opening sweep
+        pinned = true; // and the rotation
+        clearTimeout(timer);
+        for (const b of langBtns) b.setAttribute("aria-pressed", String(b.dataset.l === l));
+        const i = WE_ARE_ALL.findIndex((x) => x.lang === l);
+        if (i < 0) {
+          setLang(l);
+          jumpTo(l);
+          return;
+        }
+        await go(i, l);
+        schedule();
+      }
+
+      // The copy changes language with the headline, so give each block the height of
+      // its longest translation: nothing below it moves while the page cycles.
+      const copyEls = [...document.querySelectorAll<HTMLElement>(".lede, .ask [data-i]")];
+      const topEls = [...document.querySelectorAll<HTMLElement>(".top .anon")];
+      let reserveQueued = 0;
+      function reserve() {
+        reserveQueued = 0;
+        for (const el of copyEls) el.style.minHeight = "";
+        const max = copyEls.map(() => 0);
+        for (const l of LANGS) {
+          paint(l);
+          copyEls.forEach((el, i) => (max[i] = Math.max(max[i], el.offsetHeight)));
+        }
+        paint(lang);
+        copyEls.forEach((el, i) => (el.style.minHeight = `${max[i]}px`));
+      }
+      function queueReserve() {
+        if (!reserveQueued) reserveQueued = requestAnimationFrame(reserve);
+      }
+      for (const b of langBtns) b.addEventListener("click", onPick);
+
+      // ---- rotating "We are all" -------------------------------------------
+
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      const canHover = matchMedia("(hover: hover)");
+      const PERIOD = 1800;
+      let introDone = false;
+      // Once the reader picks a language, this page view stays in it (not saved anywhere).
+      let pinned = false;
+      let idx = 0;
+      let hovering = false;
+      let timer = 0;
+
+      function fit() {
+        l1.style.fontSize = "";
+        const max = l1w.clientWidth;
+        const w = l1.getBoundingClientRect().width;
+        if (w > max && w > 0) l1.style.fontSize = `${(parseFloat(getComputedStyle(l1).fontSize) * max * 0.98) / w}px`;
+      }
+
+      function show(i: number, headlineOnly = false) {
+        const e = WE_ARE_ALL[i];
+        idx = i;
+        l1.textContent = e.text;
+        l1.lang = e.lang;
+        l1.dir = e.rtl ? "rtl" : "ltr";
+        l1.classList.toggle("x", !ANTON.has(e.lang));
+        const local = NAME[e.lang];
+        nameEl.textContent = local ?? "Jacky.";
+        nameEl.lang = local ? e.lang : "en";
+        nameEl.classList.toggle("x", !!local);
+        // The rest of the page follows the headline's language.
+        if (!headlineOnly && isLang(e.lang) && e.lang !== lang) setLang(e.lang);
+        fit();
+      }
+
+      const step = () => go((idx + 1) % WE_ARE_ALL.length);
+
+      /** Cross-fade to entry `next`. A newer call wins over one still fading out. */
+      let seq = 0;
+      async function go(next: number, pick?: Lang) {
+        const my = ++seq;
+        if (reduce.matches) {
+          show(next);
+          if (pick) setLang(pick);
+          return;
+        }
+        // The red block only moves when the name itself changes (Jacky <-> 梁杰财).
+        const swapName = (NAME[WE_ARE_ALL[next].lang] ?? "") !== (NAME[WE_ARE_ALL[idx].lang] ?? "");
+        const swapCopy = isLang(WE_ARE_ALL[next].lang) && WE_ARE_ALL[next].lang !== lang;
+        const big = [l1, ...(swapName ? [nameEl] : [])];
+        const small = swapCopy ? [...copyEls, ...topEls] : [];
+        // Soft cross-fade: drift up and blur out, then settle in from below.
+        const out = (el: HTMLElement, d: string) =>
+          el.animate(
+            [
+              { opacity: 1, transform: "none", filter: "blur(0)" },
+              { opacity: 0, transform: `translateY(${d})`, filter: "blur(6px)" },
+            ],
+            { duration: 260, easing: "cubic-bezier(.4,0,.7,.2)", fill: "forwards" },
+          );
+        const outs = [...big.map((el) => out(el, "-0.08em")), ...small.map((el) => out(el, "-4px"))];
+        await Promise.all(outs.map((a) => a.finished.catch(() => {})));
+        if (my !== seq) {
+          for (const a of outs) a.cancel();
+          return;
+        }
+        show(next);
+        if (pick) setLang(pick);
+        for (const a of outs) a.cancel();
+        const inn = (el: HTMLElement, d: string, delay: number) =>
+          el.animate(
+            [
+              { opacity: 0, transform: `translateY(${d})`, filter: "blur(6px)" },
+              { opacity: 1, transform: "none", filter: "blur(0)" },
+            ],
+            { duration: 480, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
+          );
+        big.forEach((el, i) => inn(el, "0.1em", i * 60));
+        small.forEach((el, i) => inn(el, "6px", 80 + i * 40));
+      }
+
+      function schedule() {
+        clearTimeout(timer);
+        if (pinned || !introDone || reduce.matches || document.hidden || hovering) return;
+        timer = window.setTimeout(async () => {
+          await step();
+          schedule();
+        }, PERIOD);
+      }
+
+      /** On load: flash the headline through every language once, then settle on the reader's. */
+      async function intro() {
+        if (pinned || reduce.matches) return void (introDone = true);
+        await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 800))]);
+        clearTimeout(timer);
+        const start = idx;
+        for (let k = 1; k <= WE_ARE_ALL.length && !introDone; k++) {
+          show((start + k) % WE_ARE_ALL.length, true);
+          await new Promise((r) => setTimeout(r, 70));
+        }
+        if (!introDone) {
+          introDone = true;
+          schedule();
+        }
+      }
+
+      function jumpTo(l: string) {
+        const i = WE_ARE_ALL.findIndex((e) => e.lang === l);
+        show(i < 0 ? 0 : i);
+        schedule();
+      }
+
+      h1.addEventListener("pointerenter", () => {
+        if (!canHover.matches) return;
+        hovering = true;
+        clearTimeout(timer);
+      });
+      h1.addEventListener("pointerleave", () => {
+        if (!hovering) return;
+        hovering = false;
+        schedule();
+      });
+      document.addEventListener("visibilitychange", schedule);
+      reduce.addEventListener?.("change", schedule);
+      addEventListener("resize", () => {
+        fit();
+        queueReserve();
+      });
+      document.fonts?.ready.then(() => {
+        fit();
+        queueReserve();
+      });
+      // Script subsets load on demand; measure again once they arrive.
+      document.fonts?.addEventListener?.("loadingdone", queueReserve);
+
+      // ---- tally ------------------------------------------------------------
+
+      function setStatus(key: StatusKey | null) {
+        status = key;
+        renderStatus();
+      }
+      function renderStatus() {
+        statusEl.textContent = status ? t[status] : "";
+      }
+
+      function renderButton() {
+        btn.classList.toggle("done", voted);
+        btn.classList.toggle("wait", busy);
+        btn.textContent = voted ? "YES ✓" : "YES";
+        btn.disabled = busy || voted;
+        btn.setAttribute("aria-pressed", String(voted));
+        mine.hidden = !voted;
+        undo.disabled = busy;
+      }
+
+      function render(s: Stats) {
+        // The cached first-paint snapshot can arrive after a newer live one; keep the newest.
+        if (last?.v != null && s.v != null && s.v < last.v) return;
+        last = s;
+        countEl.textContent = nf.format(s.t);
+        labelEl.textContent = plural(lang, s.t, t.said);
+      }
+
+      async function vote() {
+        if (voted || busy) return;
+        busy = true;
+        renderButton();
+        try {
+          const res = await fetch("/api/vote", { method: "POST", credentials: "same-origin" });
+          if (res.status === 429) {
+            setStatus("limit");
+            return;
+          }
+          if (!res.ok) throw new Error(String(res.status));
+          const body = (await res.json()) as { voted: boolean; stats: Stats };
+          voted = body.voted;
+          render(body.stats);
+          setStatus("counted");
+        } catch {
+          setStatus("failVote");
+        } finally {
+          busy = false;
+          renderButton();
+        }
+      }
+      btn.addEventListener("click", vote);
+
+      // Withdraw: the server deletes the vote and clears both cookies.
+      async function withdraw() {
+        if (!voted || busy) return;
+        busy = true;
+        renderButton();
+        try {
+          const res = await fetch("/api/vote", { method: "DELETE", credentials: "same-origin" });
+          if (!res.ok) throw new Error(String(res.status));
+          const body = (await res.json()) as { voted: boolean; stats: Stats };
+          voted = body.voted;
+          render(body.stats);
+          setStatus("withdrawn");
+        } catch {
+          setStatus("failWithdraw");
+        } finally {
+          busy = false;
+          renderButton();
+        }
+      }
+      undo.addEventListener("click", withdraw);
+
+      // ---- start ------------------------------------------------------------
+
+      setLang(pickLang(navigator.languages?.length ? navigator.languages : [navigator.language]));
+      jumpTo(lang);
+      reserve();
+      intro();
+      renderButton();
+
+      // First paint from the edge-cached snapshot, then live updates over a socket.
+      fetch("/api/stats")
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((s: Stats) => render(s))
+        .catch(() => {});
+
+      let ws: WebSocket | null = null;
+      let retry = 0;
+      let ping: ReturnType<typeof setInterval> | null = null;
+      function connect() {
+        if (document.hidden || ws) return;
+        const proto = location.protocol === "https:" ? "wss:" : "ws:";
+        ws = new WebSocket(`${proto}//${location.host}/api/live`);
+        ws.onopen = () => {
+          retry = 0;
+          ping = setInterval(() => ws?.readyState === 1 && ws.send("ping"), 30000);
+        };
+        ws.onmessage = (e) => {
+          if (e.data === "pong") return;
+          try {
+            render(JSON.parse(e.data));
+          } catch {}
+        };
+        ws.onclose = () => {
+          if (ping) clearInterval(ping);
+          ping = null;
+          ws = null;
+          if (!document.hidden) setTimeout(connect, Math.min(30000, 1000 * 2 ** retry++) + Math.random() * 1000);
+        };
+      }
+      // Drop the socket while the tab is hidden; reconnect (and get a fresh snapshot) on return.
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) ws?.close(1000);
+        else connect();
+      });
+      connect();
+    </script>
+
+    <style is:global>
+      :root {
+        --paper: #ffffff;
+        --desk: #ececec;
+        --ink: #111111;
+        --red: #e10600;
+        --red-deep: #a80400;
+        --mute: #555555;
+        --line: #e6e6e6;
+        --faint: #b0b0b0;
+        --display: "Anton", Impact, "Arial Narrow", sans-serif;
+        --heavy: "Anton", Impact, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans",
+          "Apple SD Gothic Neo", "Microsoft YaHei", "Noto Sans", sans-serif;
+        --body: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        color-scheme: light;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: var(--desk);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.5;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        font-synthesis: none;
+        padding: 40px 24px 32px;
+      }
+      .i18n [data-i],
+      .i18n #l1,
+      .i18n #countLabel {
+        visibility: hidden;
+      }
+
+      /* The poster: a white card centered on a grey desk, like the design canvas. */
+      .page {
+        container-type: inline-size;
+        width: 100%;
+        max-width: 1280px;
+        min-height: min(800px, calc(100svh - 80px));
+        margin: 0 auto;
+        background: var(--paper);
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.05),
+          0 18px 48px rgba(0, 0, 0, 0.07);
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        padding: 48px 64px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        min-height: 28px;
+      }
+      .top .live {
+        text-transform: none;
+        letter-spacing: 0.04em;
+      }
+      .top .live::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        margin-inline-end: 8px;
+        vertical-align: 1px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.3;
+        }
+      }
+      .top .right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      /* Shown only after a yes: lets the reader take it back. */
+      .mine {
+        max-width: 1280px;
+        margin: 20px auto 0;
+        padding: 0 2px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .mine button {
+        appearance: none;
+        border: 0;
+        background: none;
+        padding: 2px 0;
+        font: inherit;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--faint);
+        cursor: pointer;
+      }
+      .mine button:hover {
+        color: var(--red);
+        text-decoration-color: currentColor;
+      }
+      .mine button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .mine button:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .mine + .langs {
+        margin-top: 8px;
+      }
+      /* Every language, listed on the desk under the card. The current one is dark. */
+      .langs {
+        max-width: 1280px;
+        margin: 20px auto 0;
+        padding: 0 2px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 14px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .langs button {
+        appearance: none;
+        border: 0;
+        background: none;
+        padding: 2px 0;
+        font: inherit;
+        color: var(--faint);
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      .langs button:hover {
+        color: var(--ink);
+      }
+      .langs button[aria-pressed="true"] {
+        color: var(--ink);
+      }
+      .langs button:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(64px, 14.7vw, 188px);
+        font-size: clamp(64px, 16.3cqi, 188px);
+        line-height: 0.88;
+        letter-spacing: 0.005em;
+        text-transform: uppercase;
+      }
+      /* Fixed-height line so the rotating words never move the layout. */
+      .l1w {
+        display: flex;
+        align-items: flex-end;
+        height: 0.88em;
+        white-space: nowrap;
+      }
+      .l1 {
+        display: block;
+        will-change: transform, opacity;
+      }
+      .l1.x,
+      .x .ask .q {
+        font-family: var(--heavy);
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+      /* Chinese display type: Noto Serif SC / TC, self-hosted and split by unicode-range. */
+      :lang(zh-CN) {
+        --zh: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      }
+      :lang(zh-TW) {
+        --zh: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+      }
+      .l1.x:lang(zh),
+      h1 .name.x:lang(zh),
+      .x .ask .q:lang(zh) {
+        font-family: var(--zh);
+        font-weight: 900;
+      }
+      .l1.x {
+        font-size: 0.8em;
+        line-height: 1.05;
+      }
+      /* Same fixed height for "Jacky." and the local name, so the swap never moves the layout. */
+      h1 .name {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        box-sizing: border-box;
+        height: 0.9em;
+        background: var(--red);
+        color: var(--paper);
+        padding: 0 0.1em 0.02em;
+      }
+      h1 .name.x {
+        font-family: var(--heavy);
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        font-size: 0.8em;
+        line-height: 1;
+        height: 1.125em; /* 0.9em of the h1 */
+        padding: 0 0.14em 0.02em;
+      }
+      .lede {
+        margin: 0;
+        max-width: 32ch;
+        font-size: clamp(19px, 2vw, 24px);
+        line-height: 1.35;
+        font-weight: 500;
+        text-wrap: balance;
+      }
+      .vote {
+        margin-top: auto;
+        border-top: 4px solid var(--ink);
+        padding-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px 40px;
+      }
+      .ask {
+        flex: 1 1 280px;
+        min-width: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .ask .q {
+        font-family: var(--display);
+        font-size: clamp(30px, 3.2vw, 40px);
+        line-height: 1.05;
+        text-transform: uppercase;
+      }
+      .ask .note {
+        font-size: 15px;
+        color: var(--mute);
+      }
+      #yes {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        font-family: var(--display);
+        font-size: 56px;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        padding: 18px 56px 20px;
+        border-radius: 999px;
+        min-height: 44px;
+        background: var(--ink);
+        color: var(--paper);
+        transition:
+          transform 0.12s ease,
+          background 0.2s ease;
+      }
+      #yes:hover:not(:disabled) {
+        background: var(--red);
+      }
+      #yes:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+      #yes:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 5px;
+      }
+      #yes:disabled {
+        cursor: default;
+      }
+      #yes.done {
+        background: var(--red);
+      }
+      #yes.wait {
+        opacity: 0.55;
+        cursor: progress;
+      }
+      /* The total: one big number beside the button, no sentence. */
+      /* The button and the total stay together: the number always sits right of YES. */
+      .act {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .tally {
+        display: grid;
+        justify-items: start;
+        min-width: 1.5em;
+      }
+      .tally .n {
+        font-family: var(--display);
+        font-size: 72px;
+        line-height: 0.9;
+        font-variant-numeric: tabular-nums;
+      }
+      .x .top {
+        letter-spacing: 0.04em;
+      }
+      .status {
+        min-height: 1.5em;
+        margin-top: -16px;
+        font-size: 14px;
+        color: var(--mute);
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      /* Fine print sits on the desk, under the card. */
+      .fine {
+        max-width: 1280px;
+        margin: 24px auto 0;
+        padding: 0 2px;
+        display: grid;
+        gap: 6px;
+        font-size: 11px;
+        line-height: 1.55;
+        color: var(--faint);
+      }
+      .fine p {
+        margin: 0;
+        max-width: 92ch;
+      }
+      .gh {
+        justify-self: start;
+        margin-top: 8px;
+        display: inline-flex;
+        padding: 4px;
+        margin-inline-start: -4px;
+        border-radius: 6px;
+        color: var(--faint);
+      }
+      .gh:hover {
+        color: var(--mute);
+      }
+      .gh:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 0 0 28px;
+        }
+        .page {
+          min-height: 100svh;
+          box-shadow: none;
+          padding: 28px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px));
+          gap: 28px;
+        }
+        .fine,
+        .mine,
+        .langs {
+          padding: 0 16px;
+        }
+      }
+      @media (max-width: 640px) {
+        .top .anon {
+          display: none;
+        }
+        .act {
+          width: 100%;
+          gap: 16px;
+        }
+        .tally .n {
+          font-size: 48px;
+        }
+        #yes {
+          flex: 1;
+          min-width: 0;
+          font-size: 40px;
+          padding: 16px 24px 18px;
+        }
+      }
+      @media (min-width: 641px) and (max-width: 900px) {
+        .top .wide {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .top .live::before {
+          animation: none;
+        }
+        #yes {
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>
